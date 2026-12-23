@@ -32,3 +32,7 @@ npm run verify   # all four
 ## Testing
 
 `src/__mocks__/rn-skia.ts` isn't a stand-in: it runs the real Skia off screen on CanvasKit. The other mocks render React Native to the DOM.
+
+## Release
+
+Jay publishes 0.1.0 by hand (`npm publish`), since npm sets trusted publishing per package and so needs it to exist, then adds the GitHub repo (`jayrdeaton/React-Native-Wood`, workflow `publish.yml`) as its trusted publisher. 0.1.0 has no tag: the workflow would try to publish it again and fail. Every later version goes out by tag: `npm run release:minor` (or patch) pushes one and `publish.yml` publishes it.
