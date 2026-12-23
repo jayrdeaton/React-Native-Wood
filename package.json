@@ -1,0 +1,123 @@
+{
+  "name": "@tastic/wood",
+  "version": "0.0.0",
+  "description": "Stained wood and glass marbles for React Native games: a wooden table behind the app, wood stained from a player's color, a wood picker, a glass marble that rolls (SVG and Skia), and boards full of still marbles drawn in one call",
+  "keywords": [
+    "react-native",
+    "expo",
+    "game",
+    "wood",
+    "marble",
+    "skia",
+    "svg",
+    "reanimated",
+    "board-game"
+  ],
+  "homepage": "https://github.com/jayrdeaton/react-native-wood#readme",
+  "bugs": {
+    "url": "https://github.com/jayrdeaton/react-native-wood/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jayrdeaton/react-native-wood.git"
+  },
+  "license": "MIT",
+  "author": "Jay Deaton",
+  "sideEffects": false,
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "react-native": "./src/index.ts",
+      "browser": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./skia": {
+      "react-native": "./src/skia/index.ts",
+      "browser": "./src/skia/index.ts",
+      "types": "./dist/skia/index.d.ts",
+      "import": "./dist/skia/index.mjs",
+      "require": "./dist/skia/index.js"
+    }
+  },
+  "bin": {
+    "make-grains": "bin/make-grains.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src",
+    "!src/__tests__",
+    "!src/__mocks__"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "fix": "eslint --fix",
+    "lint": "eslint",
+    "prepublishOnly": "npm run build",
+    "release": "git push --follow-tags",
+    "release:major": "npm version major && npm run release",
+    "release:minor": "npm version minor && npm run release",
+    "release:patch": "npm version patch && npm run release",
+    "test": "jest",
+    "test:watch": "jest --watchAll",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm test && npm run typecheck && npm run build",
+    "preversion": "npm run verify"
+  },
+  "prettier": "@infinitetoken/eslint-config/prettier",
+  "devDependencies": {
+    "@infinitetoken/eslint-config": "^0.2.1",
+    "@infinitetoken/jest-config": "^0.5.3",
+    "@infinitetoken/tsconfig": "^0.7.0",
+    "@reduxjs/toolkit": "^2.17.0",
+    "@rific/auto-paper": "^0.19.1",
+    "@rific/core": "^0.5.2",
+    "@rific/feedback-press": "^0.15.1",
+    "@shopify/react-native-skia": "^2.14.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.3.3",
+    "canvaskit-wasm": "^0.41.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-native": "^5.0.0",
+    "expo-haptics": "^58.0.8",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "prettier": "^3.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-native": "^0.88.2",
+    "react-native-paper": "^5.15.5",
+    "react-native-reanimated": "^4.8.0",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-svg": "^15.16.1",
+    "react-redux": "^9.3.2",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@reduxjs/toolkit": ">=2.13.0",
+    "@rific/auto-paper": ">=0.19.0",
+    "@rific/feedback-press": ">=0.15.0",
+    "@shopify/react-native-skia": ">=2.6.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0",
+    "react-native-paper": ">=5.15.3",
+    "react-native-reanimated": ">=4.7.1",
+    "react-native-svg": ">=15.16.0",
+    "react-redux": ">=9.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@shopify/react-native-skia": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
