@@ -35,4 +35,4 @@ npm run verify   # all four
 
 ## Release
 
-Jay publishes 0.1.0 by hand (`npm publish`), since npm sets trusted publishing per package and so needs it to exist, then adds the GitHub repo (`jayrdeaton/React-Native-Wood`, workflow `publish.yml`) as its trusted publisher. 0.1.0 has no tag: the workflow would try to publish it again and fail. Every later version goes out by tag: `npm run release:minor` (or patch) pushes one and `publish.yml` publishes it.
+Tag-based, by npm trusted publishing: `npm run release:minor` (or patch) pushes a `v*` tag and `publish.yml` publishes it. Jay published 0.1.0 by hand on 2026-12-23, since npm needs a package to exist before it can trust a repo, then ran `npm trust github @tastic/wood --file publish.yml --repo jayrdeaton/React-Native-Wood --allow-publish`. 0.1.0 has no tag. 0.1.1 only bumps the version, to be the first from the workflow.
