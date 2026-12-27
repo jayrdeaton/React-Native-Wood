@@ -12,7 +12,7 @@ export interface StainedWoodProps extends ViewProps {
 export function StainedWood({ color, grain, style, children, ...props }: StainedWoodProps) {
   return (
     <View {...props} style={[styles.wood, { backgroundColor: color }, style]}>
-      <Image source={grainOf(grain).overlay} resizeMode='cover' style={styles.grain} accessible={false} />
+      <Image source={grainOf(grain).overlay} resizeMode='cover' fadeDuration={0} style={styles.grain} accessible={false} />
       {children}
     </View>
   )

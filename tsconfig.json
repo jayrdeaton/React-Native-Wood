@@ -1,4 +1,8 @@
 {
   "extends": "@infinitetoken/tsconfig/react-native",
+  "compilerOptions": {
+    // hud by its built types, not its source, which imports packages this one doesn't have
+    "paths": { "@tastic/hud/chrome": ["./node_modules/@tastic/hud/dist/chrome/index.d.ts"] }
+  },
   "include": ["src"]
 }

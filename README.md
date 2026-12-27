@@ -1,6 +1,6 @@
 # @tastic/wood
 
-Stained wood and glass marbles for React Native games: a wooden table behind the whole app, boards stained from a player's color, a wood picker for Settings, and a glass marble that really rolls. Built for TiltTastic and shared with Jay's other wooden games.
+Stained wood and glass marbles for React Native games: a wooden table behind the whole app, boards stained from a player's color, a wood picker for Settings, wooden dialogs, buttons, menus and dials, and a glass marble that really rolls. Built for TiltTastic and shared with Jay's other wooden games.
 
 Two entry points, so a screen that doesn't draw with Skia never loads it:
 
@@ -13,7 +13,7 @@ Two entry points, so a screen that doesn't draw with Skia never loads it:
 npm install @tastic/wood
 ```
 
-Peers: `@reduxjs/toolkit`, `react-redux`, `@rific/auto-paper`, `@rific/feedback-press`, `react-native-paper`, `react-native-reanimated` and `react-native-svg`. `@shopify/react-native-skia` (2.6.0 or later) is optional, needed only for `@tastic/wood/skia`.
+Peers: `@reduxjs/toolkit`, `react-redux`, `@rific/auto-paper`, `@rific/feedback-press`, `@tastic/hud` (0.52.0 or later), `react-native-paper`, `react-native-reanimated` and `react-native-svg`. `@shopify/react-native-skia` (2.6.0 or later) is optional, needed only for `@tastic/wood/skia`.
 
 ## The wood photos are yours
 
@@ -48,12 +48,17 @@ For each it writes an upright gray `<name>.jpg`, a small see-through `<name>-ove
 With [`@tastic/shell`](https://github.com/jayrdeaton/react-native-game-shell), in the pack's definition:
 
 ```ts
-import { INK, TableRoot, Tabletop, WOOD_SURFACES, woodReducer, WoodSettings } from '@tastic/wood'
+import { DIAL_FACE, FramedPaper, INK, KnobButton, MENU_SURFACE, paintTone, TableRoot, Tabletop, TileButton, WOOD_SURFACES, woodReducer, WoodSettings } from '@tastic/wood'
 
 const pack = {
   Backdrop: Tabletop,
   foreground: INK,
   surfaces: WOOD_SURFACES,
+  paletteTone: paintTone,
+  DialogSurface: FramedPaper,
+  buttons: { Button: TileButton, IconButton: KnobButton },
+  menuSurface: MENU_SURFACE,
+  dialFace: DIAL_FACE,
   Provider: TableRoot,
   SettingsSections: WoodSettings,
   reducers: { wood: woodReducer }
@@ -66,6 +71,14 @@ const pack = {
 - **`WoodSettings`**: the picker, a sample of each wood in player 1's stain. It applies at once.
 - **`woodReducer`**, **`woodActions`**, **`selectGrain`**, **`useGrain()`**: the picked wood. Mount the reducer as `wood`. `useGrain()` gives `[id, pick]`. A saved wood the app no longer has reads as the default.
 - **`WOOD_SURFACES`**: cream cards in light mode, walnut in dark, for auto-paper's surfaces.
+- **`FramedPaper`**: what every dialog is drawn on, plain paper in a wooden frame with a brass screw in each corner. A card lying on a game with nothing dimmed behind it adds `CARD_SHADOW`, a `boxShadow`.
+- **`TileButton`**: Paper's `Button` as a wooden tile. `contained` is painted in the button's own color, `outlined` is bare wood (`BARE_TILE`), and text-only and disabled buttons stay Paper's.
+- **`KnobButton`**: Paper's `IconButton` as a turned knob with a brass rim, at an icon size of 24 or more. Smaller ones, disabled ones and ones with a `mode` stay Paper's.
+- **`MENU_SURFACE`**: popover menus on the same paper, in a thin frame with a line in the color of whoever's menu it is.
+- **`DIAL_FACE`**: a loadout's dials as a knob in a wooden plate, with a groove for each option and the picked ones filled with paint.
+- **`paintTone(color, dark)`**: the theme's accent as old paint instead of neon. A color a player can pick comes back as it is.
+- **`WoodenFrame`** (`radius`, `width`, `paper`, `dark`, `line?`, `children?`): the frame round the dialogs and menus. It fills whatever it's in.
+- **`GrainStrip`** (`grain`, `upright?`, `style?`): the grain alone, at one size whatever it's laid over, where `StainedWood`'s stretches to fit.
 - **`StainedWood`** (`color`, `grain`, and any View prop): a piece of stained wood from plain Views.
 
 ## Marbles on plain screens
