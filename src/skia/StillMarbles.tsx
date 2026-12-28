@@ -9,7 +9,15 @@ import { type Cut, marbleCuts, shadowCuts, shadowRadius, STILL_TURNS, type Still
 function paintGlow(canvas: SkCanvas, glow: Glow, r?: number) {
   const paint = Skia.Paint()
   paint.setAntiAlias(true)
-  paint.setShader(Skia.Shader.MakeRadialGradient({ x: glow.x, y: glow.y }, glow.r, glow.colors.map(Skia.Color), glow.stops, TileMode.Clamp))
+  paint.setShader(
+    Skia.Shader.MakeRadialGradient(
+      { x: glow.x, y: glow.y },
+      glow.r,
+      glow.colors.map((color) => Skia.Color(color)),
+      glow.stops,
+      TileMode.Clamp
+    )
+  )
   canvas.drawCircle(r === undefined ? glow.x : 0, r === undefined ? glow.y : 0, r ?? glow.r, paint)
 }
 
