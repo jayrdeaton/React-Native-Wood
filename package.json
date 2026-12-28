@@ -1,6 +1,6 @@
 {
   "name": "@tastic/wood",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stained wood and glass marbles for React Native games: a wooden table behind the app, wood stained from a player's color, a wood picker, wooden dialogs, buttons, menus and dials, a glass marble that rolls (SVG and Skia), and boards full of still marbles drawn in one call",
   "keywords": [
     "react-native",
