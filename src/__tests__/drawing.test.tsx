@@ -83,6 +83,19 @@ describe('still marbles', () => {
     expect(beside(120, 125)).toEqual(alone(120, 125))
   })
 
+  it('set off from exactly where the still ones lay, over one sheet of every color', async () => {
+    const { MovingMarbles, StillMarbles } = drawn
+    const colors = ['#2196f3', '#f44336', '#ffeb3b']
+    const marbles = [
+      { x: 80, y: 90, color: '#2196f3', turn: 1 },
+      { x: 130, y: 100, color: '#ffeb3b', turn: 4 }
+    ]
+    const still = await draw(<StillMarbles marbles={marbles} radius={30} colors={colors} />)
+    const moving = await draw(<MovingMarbles marbles={marbles.map((marble) => ({ ...marble, to: { x: 200, y: 200 }, ms: 200, lift: 0.3 }))} radius={30} colors={colors} />, 'moving')
+    expect(farthest(still, moving).most).toBe(0)
+    expect(moving(80, 90)[3]).toBe(255)
+  })
+
   it('draws nothing for none', async () => {
     const at = await draw(<drawn.StillMarbles marbles={[]} radius={20} />)
     expect(at(120, 120)[3]).toBe(0)

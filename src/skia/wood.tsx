@@ -18,7 +18,7 @@ export interface WoodPaint {
 export function useWood(wood: GrainPhoto, color: string, strength?: number): WoodPaint {
   const photo = useImage(wood.photo)
   const matrix = useMemo(() => grainMatrix(wood, color, strength), [wood, color, strength])
-  return { photo, matrix }
+  return useMemo(() => ({ photo, matrix }), [photo, matrix])
 }
 
 /** Inside a shape: makes it wood, the photo `width` wide from x, y. Until the photo has loaded the shape is its own color */

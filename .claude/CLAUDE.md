@@ -31,6 +31,8 @@ npm run verify   # all four
 
 `StillMarbles` paints a sheet (`stillSheet.ts`: a column for each way a marble lies, a row for each color, the shadow last) and draws it with two `Atlas` calls. The sheet is painted in memory (`Skia.Surface.Make`), not on the graphics card, so any canvas can draw it. Sheets are cached, the last 8, and never disposed: a canvas may still be drawing one.
 
+`MovingMarbles` draws marbles on their way somewhere from the same sheet, so one that sets off looks exactly as it did lying still (`drawing.test.tsx` checks). It reads its marbles once, when it's mounted. `colors` keeps both to one sheet as colors come and go.
+
 ## Testing
 
 `src/__mocks__/rn-skia.ts` isn't a stand-in: it runs the real Skia off screen on CanvasKit. The other mocks render React Native to the DOM, and `rific-auto-paper.ts` and hud's mapping in `jest.config.cjs` use those packages' real colors and measurements. TiltTastic's `buttons.test.tsx` tries the buttons with the real Paper.

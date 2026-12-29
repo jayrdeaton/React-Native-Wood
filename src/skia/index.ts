@@ -1,3 +1,4 @@
+export { type MovingMarble, MovingMarbles, type MovingMarblesProps } from './MovingMarbles'
 export { type MarbleFrame, SkiaMarble } from './SkiaMarble'
 export { StillMarbles, type StillMarblesProps } from './StillMarbles'
 export { STILL_TURNS, type StillMarble } from './stillSheet'

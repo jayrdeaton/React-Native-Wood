@@ -69,7 +69,7 @@ function paintSheet(sheet: StillSheet): SkImage | null {
 const KEPT = 8
 const kept = new Map<string, SkImage | null>()
 
-function sheetImage(sheet: StillSheet): SkImage | null {
+export function sheetImage(sheet: StillSheet): SkImage | null {
   const key = `${sheet.radius}:${sheet.colors.join(' ')}`
   const known = kept.get(key)
   if (known) return known
@@ -79,14 +79,14 @@ function sheetImage(sheet: StillSheet): SkImage | null {
   return image
 }
 
-function atlasOf(cuts: Cut[], cell: number) {
+export function atlasOf(cuts: Cut[], cell: number) {
   return {
     sprites: cuts.map(({ from }) => Skia.XYWHRect(from.x, from.y, cell, cell)),
     transforms: cuts.map(({ to }) => Skia.RSXform(to.scale, 0, to.x, to.y))
   }
 }
 
-const SMOOTH = { filter: FilterMode.Linear, mipmap: MipmapMode.None }
+export const SMOOTH = { filter: FilterMode.Linear, mipmap: MipmapMode.None }
 
 export interface StillMarblesProps {
   // The later ones on top. Pass the same array until something moves
@@ -95,19 +95,26 @@ export interface StillMarblesProps {
   radius: number
   // Points to one of the canvas's units, for a canvas inside a scaled Group, so the marbles stay sharp
   scale?: number
+  // Every color the canvas will ever show. Its marbles then share one sheet, which isn't painted again when a color comes or goes
+  colors?: readonly string[]
 }
+
+/** The sheet for these marbles, with room for `colors` too */
+export const sheetFor = (marbles: readonly StillMarble[], colors: readonly string[], radius: number): StillSheet => stillSheet([...marbles, ...colors.map((color) => ({ color }))], radius * PixelRatio.get())
+
+const NONE: readonly string[] = []
 
 /**
  * A board full of marbles that aren't moving, however many there are: each color is painted once, into one picture, and
  * all of them are drawn from it in two calls, every shadow under every marble. The one in the player's hand is a
  * SkiaMarble. Looks the same as one at rest.
  */
-export const StillMarbles = memo(function StillMarbles({ marbles, radius, scale = 1 }: StillMarblesProps) {
+export const StillMarbles = memo(function StillMarbles({ marbles, radius, scale = 1, colors = NONE }: StillMarblesProps) {
   const drawn = useMemo(() => {
     if (marbles.length === 0) return null
-    const sheet = stillSheet(marbles, radius * scale * PixelRatio.get())
+    const sheet = sheetFor(marbles, colors, radius * scale)
     return { image: sheetImage(sheet), marbles: atlasOf(marbleCuts(sheet, marbles, radius), sheet.cell), shadows: atlasOf(shadowCuts(sheet, marbles, radius), sheet.cell) }
-  }, [marbles, radius, scale])
+  }, [marbles, radius, scale, colors])
   if (!drawn?.image) return null
   return (
     <>
