@@ -1,5 +1,5 @@
 import { useAutoPaperTheme } from '@rific/auto-paper'
-import type { Ref } from 'react'
+import type { ComponentRef, Ref } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button, type ButtonProps } from 'react-native-paper'
 
@@ -12,7 +12,7 @@ import { useGrain } from './woodSlice'
 // what a screen reader hears are all Paper's. A text button is words and stays them, and one that can't be pressed is Paper's.
 
 // Paper takes animated styles too; nothing here has one.
-type TileButtonProps = Omit<ButtonProps, 'style'> & { style?: StyleProp<ViewStyle>; ref?: Ref<View> }
+type TileButtonProps = Omit<ButtonProps, 'style'> & { style?: StyleProp<ViewStyle>; ref?: Ref<ComponentRef<typeof View>> }
 
 export function TileButton({ mode = 'text', buttonColor, textColor, style, ref, ...props }: TileButtonProps) {
   const { colors, dark } = useAutoPaperTheme()
