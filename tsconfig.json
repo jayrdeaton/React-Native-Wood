@@ -1,8 +1,12 @@
 {
   "extends": "@infinitetoken/tsconfig/react-native",
   "compilerOptions": {
-    // hud by its built types, not its source, which imports packages this one doesn't have
-    "paths": { "@tastic/hud/chrome": ["./node_modules/@tastic/hud/dist/chrome/index.d.ts"] }
+    // hud and the dialogs by their built types, not their source, which imports packages this one doesn't have
+    "paths": {
+      "@rific/dialogs": ["./node_modules/@rific/dialogs/dist/index.d.ts"],
+      "@rific/dialogs/settings": ["./node_modules/@rific/dialogs/dist/settings/index.d.ts"],
+      "@tastic/hud/chrome": ["./node_modules/@tastic/hud/dist/chrome/index.d.ts"]
+    }
   },
   "include": ["src"]
 }

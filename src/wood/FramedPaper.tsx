@@ -1,5 +1,5 @@
 import { useAutoPaperTheme } from '@rific/auto-paper'
-import type { DialogSurfaceProps } from '@tastic/hud/chrome'
+import type { DialogSurfaceProps } from '@rific/dialogs'
 import { useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Defs, Line, RadialGradient, Stop } from 'react-native-svg'

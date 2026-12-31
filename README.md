@@ -13,7 +13,7 @@ Two entry points, so a screen that doesn't draw with Skia never loads it:
 npm install @tastic/wood
 ```
 
-Peers: `@reduxjs/toolkit`, `react-redux`, `@rific/auto-paper`, `@rific/feedback-press`, `@tastic/hud` (0.52.0 or later), `react-native-paper`, `react-native-reanimated` and `react-native-svg`. `@shopify/react-native-skia` (2.6.0 or later) is optional, needed only for `@tastic/wood/skia`.
+Peers: `@reduxjs/toolkit`, `react-redux`, `@rific/auto-paper`, `@rific/dialogs`, `@rific/feedback-press`, `@tastic/hud` (0.52.0 or later), `react-native-paper`, `react-native-reanimated` and `react-native-svg`. `@shopify/react-native-skia` (2.6.0 or later) is optional, needed only for `@tastic/wood/skia`.
 
 ## The wood photos are yours
 
